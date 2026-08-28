@@ -35,9 +35,18 @@ func RequestHandle(e *echo.Echo) {
 			log.Println("[auth] 警告: 已启用登录但 CookieSecret 仍为默认值，生产环境请通过 FLARE_COOKIE_SECRET 或 --cookie-secret 设置强密钥")
 		}
 		store := sessions.NewCookieStore([]byte(define.AppFlags.CookieSecret))
+		// 明确设置 Cookie 选项，避免默认值在某些环境下导致 Cookie 无法写入
+		store.Options = &sessions.Options{
+			Path:     "/",
+			Domain:   "",
+			MaxAge:   86400 * 7, // 7天
+			Secure:   false,
+			HttpOnly: true,
+		}
 		e.Use(session.Middleware(store))
 		e.POST(define.MiscPages.Login.Path, login)
 		e.POST(define.MiscPages.Logout.Path, logout)
+		log.Printf("[auth] 登录模式已启用，session名称=%s，cookie密钥长度=%d", sessionName, len(define.AppFlags.CookieSecret))
 	}
 }
 
@@ -103,6 +112,7 @@ func GetUserLoginDate(c *echo.Context) string {
 func login(c *echo.Context) error {
 	sess, err := session.Get(sessionName, c)
 	if err != nil {
+		log.Printf("[auth] 登录失败: session.Get 出错, sessionName=%s, error=%v", sessionName, err)
 		return c.HTMLBlob(http.StatusBadRequest, internalErrorSave)
 	}
 	username := c.FormValue("username")
@@ -114,6 +124,7 @@ func login(c *echo.Context) error {
 
 	if subtle.ConstantTimeCompare([]byte(username), []byte(define.AppFlags.User)) != 1 ||
 		subtle.ConstantTimeCompare([]byte(password), []byte(define.AppFlags.Pass)) != 1 {
+		log.Printf("[auth] 登录失败: 用户名或密码错误, username=%s", username)
 		return c.HTMLBlob(http.StatusBadRequest, internalErrorInput)
 	}
 
@@ -121,15 +132,18 @@ func login(c *echo.Context) error {
 	sess.Values[SESSION_KEY_LOGIN_DATE] = time.Now().Format("2006年01月02日 15:04:05 CST")
 
 	if err := sess.Save(c.Request(), c.Response()); err != nil {
+		log.Printf("[auth] 登录失败: session.Save 出错, username=%s, error=%v", username, err)
 		return c.HTMLBlob(http.StatusBadRequest, internalErrorSave)
 	}
 
+	log.Printf("[auth] 登录成功: username=%s", username)
 	return c.Redirect(http.StatusFound, define.SettingPages.Others.Path)
 }
 
 func logout(c *echo.Context) error {
 	sess, err := session.Get(sessionName, c)
 	if err != nil {
+		log.Printf("[auth] 登出失败: session.Get 出错, error=%v", err)
 		return c.Redirect(http.StatusFound, define.SettingPages.Others.Path)
 	}
 	if sess.Values[SESSION_KEY_USER_NAME] == nil {
@@ -139,6 +153,7 @@ func logout(c *echo.Context) error {
 	delete(sess.Values, SESSION_KEY_LOGIN_DATE)
 
 	if err := sess.Save(c.Request(), c.Response()); err != nil {
+		log.Printf("[auth] 登出失败: session.Save 出错, error=%v", err)
 		return c.HTMLBlob(http.StatusBadRequest, internalErrorSave)
 	}
 	return c.Redirect(http.StatusFound, define.SettingPages.Others.Path)

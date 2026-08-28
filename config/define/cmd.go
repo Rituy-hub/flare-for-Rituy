@@ -17,7 +17,7 @@ const (
 	DEFAULT_DISABLE_CSP              = false
 
 	DEFAULT_COOKIE_NAME   = "flare"
-	DEFAULT_COOKIE_SECRET = "secret"
+	DEFAULT_COOKIE_SECRET = "flare-default-cookie-secret-key-32bytes!"
 )
 
 // get default env config
