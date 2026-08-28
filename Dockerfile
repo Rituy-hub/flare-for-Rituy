@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.6
 # ===== 构建阶段 =====
-FROM golang:1.26-alpine3.20 AS builder
+FROM golang:1.26-alpine AS builder
 
 RUN apk add --no-cache git bash gcc musl-dev upx tzdata
 
