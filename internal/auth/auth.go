@@ -29,12 +29,21 @@ func RequestHandleSessionName(cookieName string, port int) string {
 }
 
 func RequestHandle(e *echo.Echo) {
-	sessionName = RequestHandleSessionName(define.AppFlags.CookieName, define.AppFlags.Port)
+	// fallback: 如果 CookieName 或 CookieSecret 为空（环境变量空值覆盖了默认值），使用默认值
+	cookieName := define.AppFlags.CookieName
+	if cookieName == "" {
+		cookieName = define.DEFAULT_COOKIE_NAME
+	}
+	cookieSecret := define.AppFlags.CookieSecret
+	if cookieSecret == "" {
+		cookieSecret = define.DEFAULT_COOKIE_SECRET
+	}
+	sessionName = RequestHandleSessionName(cookieName, define.AppFlags.Port)
 	if !define.AppFlags.DisableLoginMode {
-		if define.AppFlags.CookieSecret == define.DEFAULT_COOKIE_SECRET {
+		if cookieSecret == define.DEFAULT_COOKIE_SECRET {
 			log.Println("[auth] 警告: 已启用登录但 CookieSecret 仍为默认值，生产环境请通过 FLARE_COOKIE_SECRET 或 --cookie-secret 设置强密钥")
 		}
-		store := sessions.NewCookieStore([]byte(define.AppFlags.CookieSecret))
+		store := sessions.NewCookieStore([]byte(cookieSecret))
 		// 明确设置 Cookie 选项，避免默认值在某些环境下导致 Cookie 无法写入
 		store.Options = &sessions.Options{
 			Path:     "/",
@@ -46,7 +55,7 @@ func RequestHandle(e *echo.Echo) {
 		e.Use(session.Middleware(store))
 		e.POST(define.MiscPages.Login.Path, login)
 		e.POST(define.MiscPages.Logout.Path, logout)
-		log.Printf("[auth] 登录模式已启用，session名称=%s，cookie密钥长度=%d", sessionName, len(define.AppFlags.CookieSecret))
+		log.Printf("[auth] 登录模式已启用，session名称=%s，cookie密钥长度=%d", sessionName, len(cookieSecret))
 	}
 }
 

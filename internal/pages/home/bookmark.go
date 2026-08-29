@@ -47,13 +47,28 @@ func isLanEnvironment(hostname string) bool {
 	return false
 }
 
+// normalizeURL 确保URL包含协议前缀，避免被浏览器当成相对路径
+func normalizeURL(url string) string {
+	if url == "" {
+		return ""
+	}
+	// 已有协议前缀的直接返回
+	if strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://") ||
+		strings.HasPrefix(url, "ftp://") || strings.HasPrefix(url, "chrome-extension://") ||
+		strings.HasPrefix(url, "mailto:") || strings.HasPrefix(url, "tel:") {
+		return url
+	}
+	// 否则自动加上 http:// 前缀
+	return "http://" + url
+}
+
 // getEffectiveURL 根据内外网环境返回书签应使用的URL
 // 内网环境且配置了 LanURL 时优先使用 LanURL，否则使用 URL
 func getEffectiveURL(bookmark model.Bookmark) string {
 	if bookmark.LanURL != "" && isLanEnvironment(fn.RequestURL.Hostname) {
-		return bookmark.LanURL
+		return normalizeURL(bookmark.LanURL)
 	}
-	return bookmark.URL
+	return normalizeURL(bookmark.URL)
 }
 
 func GenerateBookmarkTemplate(filter string, options *model.Application) template.HTML {
