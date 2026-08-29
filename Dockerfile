@@ -1,14 +1,7 @@
 # ===== 构建阶段 =====
-<<<<<<< HEAD
-FROM golang:1.26-alpine AS builder
-
-RUN apk add --no-cache git bash gcc musl-dev upx tzdata
-
-=======
 FROM docker.m.daocloud.io/library/golang:1.26-alpine AS builder
 RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apk/repositories
 RUN apk add --no-cache git bash gcc musl-dev tzdata
->>>>>>> f18f81627c4c8b66d93de76da10e2df9ceeeb562
 ENV CGO_ENABLED=0 \
     GO111MODULE=on \
     GOPROXY=https://goproxy.cn,direct
