@@ -29,7 +29,7 @@ func minifyFilesByPathAndType(filePath string, fileFilter string, mimeType strin
 	m.AddFunc("text/html", MinifyHTML.Minify)
 	m.Add("text/html", &MinifyHTML.Minifier{
 		KeepDocumentTags: true,
-		KeepQuotes:       false,
+		KeepQuotes:       true,
 	})
 
 	m.AddFunc("image/svg+xml", MinifySVG.Minify)
