@@ -21,7 +21,8 @@ func TaskForTemplates(src string, dest string) {
 		log.Fatal(err)
 	}
 	fmt.Println("复制模版文件 ... [OK]")
-	minifyFilesByPathAndType(dest, "*.html", "text/html")
+	// 跳过HTML压缩：压缩器不认识Go模板语法{{ }}，会破坏属性值中的模板调用（如value="{{ T .Locale "login" }}"）
+	// minifyFilesByPathAndType(dest, "*.html", "text/html")
 }
 
 func minifyFilesByPathAndType(filePath string, fileFilter string, mimeType string) {
