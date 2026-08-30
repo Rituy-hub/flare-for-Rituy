@@ -87,19 +87,23 @@ func exportBackup(c *echo.Context) error {
 
 	for _, name := range backupFiles {
 		filePath := filepath.Join(workDir, name+".yml")
-		data, err := os.ReadFile(filePath)
-		if err != nil {
+		fileData, readErr := os.ReadFile(filePath)
+		if readErr != nil {
 			// 文件不存在则跳过
 			continue
 		}
-		f, err := zipWriter.Create(name + ".yml")
-		if err != nil {
+		f, createErr := zipWriter.Create(name + ".yml")
+		if createErr != nil {
 			continue
 		}
-		f.Write(data)
+		if _, writeErr := f.Write(fileData); writeErr != nil {
+			continue
+		}
 	}
 
-	zipWriter.Close()
+	if closeErr := zipWriter.Close(); closeErr != nil {
+		return c.String(http.StatusInternalServerError, "压缩文件失败")
+	}
 	tmpFile.Close()
 
 	// 读取zip文件内容
@@ -137,7 +141,7 @@ func importBackup(c *echo.Context) error {
 	defer os.Remove(tmpFile.Name())
 	defer tmpFile.Close()
 
-	if _, err := io.Copy(tmpFile, src); err != nil {
+	if _, err = io.Copy(tmpFile, src); err != nil {
 		return c.String(http.StatusInternalServerError, "保存上传文件失败")
 	}
 	tmpFile.Close()
@@ -174,19 +178,19 @@ func importBackup(c *echo.Context) error {
 		}
 
 		// 读取zip中的文件内容
-		rc, err := f.Open()
-		if err != nil {
+		rc, openErr := f.Open()
+		if openErr != nil {
 			continue
 		}
-		content, err := io.ReadAll(rc)
+		content, readErr := io.ReadAll(rc)
 		rc.Close()
-		if err != nil {
+		if readErr != nil {
 			continue
 		}
 
 		// 写入到工作目录
 		targetPath := filepath.Join(workDir, f.Name)
-		if err := os.WriteFile(targetPath, content, os.ModePerm); err != nil {
+		if writeErr := os.WriteFile(targetPath, content, os.ModePerm); writeErr != nil {
 			continue
 		}
 		restoredCount++
