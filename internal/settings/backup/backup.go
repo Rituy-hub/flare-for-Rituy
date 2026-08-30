@@ -70,6 +70,11 @@ func pageBackup(c *echo.Context) error {
 
 // exportBackup 导出三个配置文件为zip下载
 func exportBackup(c *echo.Context) error {
+	// 检查登录状态
+	if !define.AppFlags.DisableLoginMode && !auth.CheckUserIsLogin(c) {
+		return c.String(http.StatusUnauthorized, "请先登录")
+	}
+
 	workDir, err := os.Getwd()
 	if err != nil {
 		return c.String(http.StatusInternalServerError, "获取工作目录失败")
@@ -121,6 +126,11 @@ func exportBackup(c *echo.Context) error {
 
 // importBackup 从上传的zip文件恢复三个配置文件
 func importBackup(c *echo.Context) error {
+	// 检查登录状态
+	if !define.AppFlags.DisableLoginMode && !auth.CheckUserIsLogin(c) {
+		return c.String(http.StatusUnauthorized, "请先登录")
+	}
+
 	// 获取上传的文件
 	file, err := c.FormFile("backup_file")
 	if err != nil {
