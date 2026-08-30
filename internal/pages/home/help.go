@@ -87,8 +87,8 @@ func GenerateHelpTemplate() template.HTML {
 			Desc: "",
 		},
 		{
-			Name: "程序版本",
-			URL:  define.SettingPages.Others.Path,
+			Name: "备份恢复",
+			URL:  define.SettingPages.Backup.Path,
 			Icon: "commaCircle",
 			Desc: "",
 		},

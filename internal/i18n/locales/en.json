@@ -96,7 +96,7 @@
   "backup_import_btn": "Restore",
   "backup_files_title": "Included Files",
   "backup_files_desc": "Backup and restore include the following three files:",
-  "backup_file_app": "Application data (app list)",
+  "backup_file_app": "Application data (app list, stored in apps.yml)",
   "backup_file_bookmarks": "Bookmarks data",
   "backup_file_config": "Application settings"
 }

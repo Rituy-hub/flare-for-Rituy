@@ -20,7 +20,7 @@ import (
 )
 
 // 需要备份恢复的配置文件名称
-var backupFiles = []string{"app", "bookmarks", "config"}
+var backupFiles = []string{"apps", "bookmarks", "config"}
 
 func RegisterRouting(e *echo.Echo) {
 	e.GET(define.SettingPages.Backup.Path, pageBackup)
