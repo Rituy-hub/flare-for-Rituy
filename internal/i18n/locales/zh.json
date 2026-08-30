@@ -84,5 +84,19 @@
   "weekday_wed": "星期三",
   "weekday_thu": "星期四",
   "weekday_fri": "星期五",
-  "weekday_sat": "星期六"
+  "weekday_sat": "星期六",
+  "nav_backup": "备份恢复",
+  "backup_title": "备份恢复",
+  "backup_desc": "备份或恢复应用配置文件",
+  "backup_export_title": "备份配置",
+  "backup_export_desc": "点击下方按钮，将 app.yml、bookmarks.yml、config.yml 三个配置文件导出为 zip 压缩包下载。",
+  "backup_export_btn": "备份",
+  "backup_import_title": "恢复配置",
+  "backup_import_desc": "选择之前导出的 zip 压缩包，将其中的配置文件恢复到应用中。恢复后需要重启应用才能生效。",
+  "backup_import_btn": "恢复",
+  "backup_files_title": "包含的配置文件",
+  "backup_files_desc": "备份和恢复包含以下三个配置文件：",
+  "backup_file_app": "应用数据（应用列表）",
+  "backup_file_bookmarks": "书签数据",
+  "backup_file_config": "应用配置"
 }

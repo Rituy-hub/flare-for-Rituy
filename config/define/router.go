@@ -89,6 +89,11 @@ func getSettingPages() model.RouteMaps {
 			Title: "其他",
 			Path:  "/settings/application",
 		},
+		Backup: model.Page{
+			Name:  "Backup",
+			Title: "备份恢复",
+			Path:  "/settings/backup",
+		},
 	}
 }
 

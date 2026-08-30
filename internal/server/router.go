@@ -23,6 +23,7 @@ import (
 	"github.com/soulteary/flare/internal/resources/templates"
 	"github.com/soulteary/flare/internal/settings"
 	"github.com/soulteary/flare/internal/settings/appearance"
+	"github.com/soulteary/flare/internal/settings/backup"
 	"github.com/soulteary/flare/internal/settings/others"
 	"github.com/soulteary/flare/internal/settings/search"
 	"github.com/soulteary/flare/internal/settings/theme"
@@ -57,6 +58,7 @@ func NewRouter(appFlags *model.Flags) (http.Handler, error) {
 	search.RegisterRouting(e)
 	appearance.RegisterRouting(e)
 	others.RegisterRouting(e)
+	backup.RegisterRouting(e)
 	if err := mdi.Init(); err != nil {
 		return nil, fmt.Errorf("初始化 MDI 资源: %w", err)
 	}

@@ -34,6 +34,7 @@ type RouteMaps struct {
 	Search     Page `json:"Search"`
 	Appearance Page `json:"Appearance"`
 	Others     Page `json:"Others"`
+	Backup     Page `json:"Backup"`
 
 	// Auth API
 	Login  API `json:"Login"`

@@ -84,5 +84,19 @@
   "weekday_wed": "Wednesday",
   "weekday_thu": "Thursday",
   "weekday_fri": "Friday",
-  "weekday_sat": "Saturday"
+  "weekday_sat": "Saturday",
+  "nav_backup": "Backup",
+  "backup_title": "Backup & Restore",
+  "backup_desc": "Backup or restore application configuration files",
+  "backup_export_title": "Export Backup",
+  "backup_export_desc": "Click the button below to export app.yml, bookmarks.yml, config.yml as a zip file.",
+  "backup_export_btn": "Backup",
+  "backup_import_title": "Restore Backup",
+  "backup_import_desc": "Select a previously exported zip file to restore configuration. Restart required after restore.",
+  "backup_import_btn": "Restore",
+  "backup_files_title": "Included Files",
+  "backup_files_desc": "Backup and restore include the following three files:",
+  "backup_file_app": "Application data (app list)",
+  "backup_file_bookmarks": "Bookmarks data",
+  "backup_file_config": "Application settings"
 }
